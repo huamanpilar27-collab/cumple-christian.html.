@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Christian</title>
+
+<!-- FUENTES -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        background: #000;
+        overflow: hidden;
+        font-family: 'Poppins', sans-serif;
+        text-align: center;
+        color: white;
+    }
+
+    /* GLOBOS REALISTAS */
+    .balloon {
+        position: absolute;
+        width: 60px;
+        height: 80px;
+        border-radius: 50% 50% 45% 45%;
+        opacity: 0.85;
+        animation: floatUp linear infinite;
+        transform-origin: bottom center;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh) scale(1) rotate(0deg); opacity: 1; }
+        50% { transform: translateY(50vh) scale(1.05) rotate(10deg); }
+        100% { transform: translateY(-120vh) scale(1.1) rotate(-10deg); opacity: 0.4; }
+    }
+
+    /* CONFETI */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: red;
+        opacity: 0.8;
+        animation: fall linear infinite;
+        border-radius: 50%;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* TITULO ANIMADO */
+    #titulo {
+        margin-top: 120px;
+        font-size: 60px;
+        font-family: 'Great Vibes', cursive;
+        display: none;
+        animation: fadeIn 3s ease forwards;
+    }
+
+    /* TORTA */
+    #torta {
+        width: 350px;
+        margin-top: 20px;
+        border-radius: 20px;
+        display: none;
+        animation: fadeIn 2s ease forwards, parpadeo 1s infinite alternate;
+        box-shadow: 0 0 20px #fff;
+    }
+
+    @keyframes parpadeo {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    /* FOTO DEL CUMPLEAÑERO */
+    #foto {
+        width: 260px;
+        margin-top: 25px;
+        border-radius: 20px;
+        display: none;
+        animation: fadeIn 2s ease forwards;
+        box-shadow: 0 0 20px #3be37d;
+    }
+
+    /* MENSAJE ESPECIAL */
+    #mensaje {
+        margin: 30px auto;
+        width: 90%;
+        max-width: 600px;
+        font-size: 22px;
+        display: none;
+        animation: fadeIn 3s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: scale(0.9);}
+        to {opacity: 1; transform: scale(1);}
+    }
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio autoplay loop>
+  <source src="https://www.mfiles.co.uk/mp3-downloads/happy-birthday-to-you.mp3" type="audio/mpeg">
+</audio>
+
+<!-- CONTENEDOR DE GLOBOS Y CONFETI -->
+<div id="globos"></div>
+<div id="confeti"></div>
+
+<!-- TEXTO -->
+<h1 id="titulo">Feliz Cumpleaños CHRISTIAN</h1>
+
+<!-- TORTA -->
+<img id="torta" src="https://i.imgur.com/pYRds5F.png" alt="Torta">
+
+<!-- FOTO -->
+<img id="foto" src="https://i.postimg.cc/zfTDGsxs/image-20251121-014650-edit-194099519313873.png" alt="Christian">
+
+<!-- MENSAJE -->
+<div id="mensaje">
+    Hoy celebro lo maravilloso que eres, mi pancita de Winnie Pooh.  
+    Que este nuevo año te llene de alegría, amor y sueños cumplidos.  
+    Gracias por existir y por hacer mis días más bonitos.  
+    Te quiero muchísimo. 💚🎉
+</div>
+
+<script>
+/* GLOBOS COLOREADOS Y ANIMADOS */
+function crearGlobos() {
+    const globoContainer = document.getElementById('globos');
+    const colores = ["#3be37d", "#f54242", "#f5a142", "#42a5f5", "#d742f5"];
+    for (let i = 0; i < 45; i++) {
+        let globo = document.createElement('div');
+        globo.classList.add('balloon');
+        globo.style.left = Math.random() * 100 + "vw";
+        globo.style.background = colores[Math.floor(Math.random() * colores.length)];
+        globo.style.animationDuration = (Math.random() * 4 + 4) + "s";
+        globo.style.animationDelay = Math.random() * 5 + "s";
+        globo.style.transform = "scale(" + (Math.random() * 0.5 + 0.8) + ")";
+        globoContainer.appendChild(globo);
+    }
+}
+
+/* CONFETI CAÍDO REALISTA */
+function crearConfeti() {
+    const confetiContainer = document.getElementById('confeti');
+    const colores = ["#f54242", "#f5a142", "#3be37d", "#42a5f5", "#d742f5"];
+    for (let i = 0; i < 80; i++) {
+        let conf = document.createElement('div');
+        conf.classList.add('confetti');
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.background = colores[Math.floor(Math.random() * colores.length)];
+        conf.style.width = (Math.random() * 8 + 4) + "px";
+        conf.style.height = conf.style.width;
+        conf.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        conf.style.animationDelay = Math.random() * 5 + "s";
+        confetiContainer.appendChild(conf);
+    }
+}
+
+crearGlobos();
+crearConfeti();
+
+/* MOSTRAR ELEMENTOS CON DELAY */
+setTimeout(() => { document.getElementById("titulo").style.display = "block"; }, 4000);
+setTimeout(() => { document.getElementById("torta").style.display = "block"; }, 6000);
+setTimeout(() => { document.getElementById("foto").style.display = "block"; }, 8000);
+setTimeout(() => { document.getElementById("mensaje").style.display = "block"; }, 11000);
+</script>
+
+</body>
+</html>
